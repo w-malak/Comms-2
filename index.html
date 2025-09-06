@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>✨ Art Commissions ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Faculty+Glyphic&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Playwrite+NZ:wght@100..400&family=Quicksand:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background: linear-gradient(135deg, #ffeef8 0%, #e8f5e8 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+        font-family: "Faculty Glyphic", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      /* Floating hearts animation */
+      .floating-hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .heart {
+        position: absolute;
+        color: #ff99cc;
+        font-size: 20px;
+        animation: float 8s infinite linear;
+        opacity: 0.3;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.3;
+        }
+        90% {
+          opacity: 0.3;
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Header */
+      header {
+        text-align: center;
+        padding: 40px 20px;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .logo {
+        font-size: 3em;
+        font-weight: bold;
+        background: linear-gradient(45deg, #ff99cc, #66cc99);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 10px;
+        animation: bounce 2s ease-in-out infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
+
+      .subtitle {
+        font-size: 1.2em;
+        color: #666;
+        margin-bottom: 20px;
+      }
+
+      /* Navigation */
+      nav {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 20px;
+      }
+
+      .nav-btn {
+        padding: 12px 25px;
+        background: linear-gradient(45deg, #ff99cc, #ffb3d9);
+        border: none;
+        border-radius: 25px;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255, 153, 204, 0.3);
+      }
+
+      .nav-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(255, 153, 204, 0.4);
+      }
+
+      /* Main content */
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      /* Pricing cards */
+      .pricing-section {
+        margin-bottom: 60px;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5em;
+        color: #66cc99;
+        margin-bottom: 40px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .pricing-card {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: 3px dashed #66cc99;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .pricing-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 153, 204, 0.1) 0%,
+          transparent 70%
+        );
+        transform: scale(0);
+        transition: transform 0.5s ease;
+      }
+
+      .pricing-card:hover::before {
+        transform: scale(1);
+      }
+
+      .pricing-card:hover {
+        transform: translateY(-10px) rotate(1deg);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        border-color: #ff99cc;
+      }
+
+      .card-title {
+        font-size: 2em;
+        color: #66cc99;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .price-item {
+        display: flex;
+        justify-content: space-between;
+        margin: 15px 0;
+        padding: 10px;
+        background: rgba(255, 240, 248, 0.7);
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 1;
+      }
+
+      .price-item:hover {
+        background: rgba(255, 153, 204, 0.2);
+        transform: scale(1.05);
+      }
+
+      .price-type {
+        font-weight: bold;
+        color: #333;
+      }
+
+      .price-amount {
+        font-weight: bold;
+        color: #ff99cc;
+      }
+
+      .torso-highlight {
+        color: #ff99cc !important;
+      }
+
+      /* Extras section */
+      .extras-section {
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 20px;
+        padding: 30px;
+        margin-top: 40px;
+        border: 2px solid #ff99cc;
+      }
+
+      .extras-title {
+        font-size: 2em;
+        color: #ff99cc;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .extra-item {
+        margin: 15px 0;
+        padding: 15px;
+        background: rgba(102, 204, 153, 0.1);
+        border-radius: 15px;
+        border-left: 5px solid #66cc99;
+        transition: all 0.3s ease;
+      }
+
+      .extra-item:hover {
+        background: rgba(102, 204, 153, 0.2);
+        transform: translateX(10px);
+      }
+
+      .extra-text {
+        color: #666;
+        font-weight: bold;
+      }
+
+      /* Contact section */
+      .contact-section {
+        text-align: center;
+        margin-top: 60px;
+        padding: 40px;
+        background: linear-gradient(
+          45deg,
+          rgba(255, 153, 204, 0.1),
+          rgba(102, 204, 153, 0.1)
+        );
+        border-radius: 20px;
+      }
+
+      .contact-btn {
+        padding: 15px 40px;
+        background: linear-gradient(45deg, #66cc99, #99ddbb);
+        border: none;
+        border-radius: 30px;
+        color: white;
+        font-size: 1.2em;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(102, 204, 153, 0.3);
+      }
+
+      .contact-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(102, 204, 153, 0.4);
+      }
+
+      /* Sparkle animation */
+      .sparkle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 1000;
+        animation: sparkleAnim 1s ease-out forwards;
+      }
+
+      @keyframes sparkleAnim {
+        0% {
+          transform: scale(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1) rotate(180deg);
+          opacity: 0;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .logo {
+          font-size: 2em;
+        }
+
+        nav {
+          flex-wrap: wrap;
+          gap: 15px;
+        }
+
+        .pricing-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="floating-hearts" id="floating-hearts"></div>
+
+    <header>
+      <div class="logo">✨ Miu's Art Studio ✨</div>
+      <div class="subtitle">
+        Bringing your dreams to life, one brushstroke at a time!
+      </div>
+      <nav>
+        <button class="nav-btn" onclick="scrollToSection('pricing')">
+          Pricing
+        </button>
+        <button class="nav-btn" onclick="scrollToSection('extras')">
+          Extras
+        </button>
+        <button class="nav-btn" onclick="scrollToSection('contact')">
+          Contact
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="pricing-section" id="pricing">
+        <h2 class="section-title">🎨 Commission Prices 🎨</h2>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <h3 class="card-title">Sketch</h3>
+            <div class="price-item">
+              <span class="price-type">Bust</span>
+              <span class="price-amount">$8</span>
+            </div>
+            <div class="price-item">
+              <span class="price-type torso-highlight">Torso</span>
+              <span class="price-amount">$12</span>
+            </div>
+            <div class="price-item">
+              <span class="price-type">Full Body</span>
+              <span class="price-amount">$16</span>
+            </div>
+            <div class="price-item">
+              <span class="price-type">Chibi</span>
+              <span class="price-amount">$10</span>
+            </div>
+          </div>
+
+          <div class="pricing-card">
+            <h3 class="card-title">Lineart</h3>
+            <div class="price-item">
+              <span class="price-type">Bust</span>
+              <span class="price-amount">$14</span>
+            </div>
+            <div class="price-item">
+              <span class="price-type torso-highlight">Torso</span>
+              <span class="price-amount">$18</span>
+            </div>
+            <div class="price-item">
+              <span class="price-type">Full Body</span>
+              <span class="price-amount">$22</span>
+            </div>
+            <div class="price-item">
+              <span class="price-type">Chibi</span>
+              <span class="price-amount">$16</span>
+            </div>
+          </div>
+
+          <div class="pricing-card">
+            <h3 class="card-title">Colored</h3>
+            <div class="price-item">
+              <span class="price-type">Bust</span>
+              <span class="price-amount">$21</span>
+            </div>
+            <div class="price-item">
+              <span class="price-type torso-highlight">Torso</span>
+              <span class="price-amount">$26</span>
+            </div>
+            <div class="price-item">
+              <span class="price-type">Full Body</span>
+              <span class="price-amount">$30</span>
+            </div>
+            <div class="price-item">
+              <span class="price-type">Chibi</span>
+              <span class="price-amount">$24</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="extras-section" id="extras">
+          <h3 class="extras-title">💖 Extras & Add-ons 💖</h3>
+          <div class="extra-item">
+            <div class="extra-text">
+              + Background (Simple patterns, gradients, or scenic backgrounds)
+            </div>
+          </div>
+          <div class="extra-item">
+            <div class="extra-text">
+              + Extra Item (Props, accessories, pets, or additional objects)
+            </div>
+          </div>
+          <div class="extra-item">
+            <div class="extra-text">
+              + Extra Person (Price depends on complexity and style chosen)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <h2 class="section-title">🌟 Ready to Commission? 🌟</h2>
+        <p style="margin-bottom: 30px; font-size: 1.1em; color: #666">
+        Contact me via Instagram: <a href="https://www.instagram.com/upsidedown.upandown">Instagram</a> 
+        or on discord (@miu.o)!!
+        </p>
+        <button class="contact-btn" onclick="createSparkles(event)">
+            <link rel="stylesheet" href="https://www.instagram.com/upsidedown.upandown">
+          Contact Me! ✉️
+        </button>
+      </section>
+    </main>
+
+    <script>
+      // Floating hearts animation
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "♡";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.animationDuration = Math.random() * 3 + 5 + "s";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+
+        document.getElementById("floating-hearts").appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 8000);
+      }
+
+      // Create hearts periodically
+      setInterval(createHeart, 2000);
+
+      // Smooth scrolling function
+      function scrollToSection(sectionId) {
+        const element = document.getElementById(sectionId);
+        element.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+
+      // Sparkle effect on contact button
+      function createSparkles(event) {
+        const colors = ["#ff99cc", "#66cc99", "#ffb3d9", "#99ddbb"];
+
+        for (let i = 0; i < 12; i++) {
+          setTimeout(() => {
+            const sparkle = document.createElement("div");
+            sparkle.className = "sparkle";
+            sparkle.innerHTML = "✨";
+            sparkle.style.left =
+              event.clientX - 10 + Math.random() * 40 - 20 + "px";
+            sparkle.style.top =
+              event.clientY - 10 + Math.random() * 40 - 20 + "px";
+            sparkle.style.color =
+              colors[Math.floor(Math.random() * colors.length)];
+
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+              sparkle.remove();
+            }, 1000);
+          }, i * 50);
+        }
+      }
+
+      // Add hover effects to pricing cards
+      document.addEventListener("DOMContentLoaded", function () {
+        const cards = document.querySelectorAll(".pricing-card");
+        cards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.transform =
+              "translateY(-10px) rotate(" + (Math.random() * 4 - 2) + "deg)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.transform = "translateY(0) rotate(0deg)";
+          });
+        });
+      });
+
+      // Add some initial hearts
+      for (let i = 0; i < 5; i++) {
+        setTimeout(createHeart, i * 400);
+      }
+    </script>
+  </body>
+</html>
